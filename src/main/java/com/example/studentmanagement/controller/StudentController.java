@@ -8,6 +8,7 @@ import com.example.studentmanagement.service.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -70,5 +71,13 @@ public class StudentController {
         return ResponseEntity.ok(
                 ApiResponse.success("Student retrieved successfully", student)
         );
+    }
+
+    @PostMapping(value = "/import", consumes = MediaType.TEXT_PLAIN_VALUE)
+    public ResponseEntity<ApiResponse<List<StudentResponseDTO>>> importStudentsFromCsv(
+            @RequestBody String csvContent) {
+        List<StudentResponseDTO> imported = studentService.importStudentsFromCsv(csvContent);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Students imported successfully", imported));
     }
 }
