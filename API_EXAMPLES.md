@@ -381,3 +381,28 @@ curl http://localhost:8080/api/students/1
 - Name must be between 2 and 100 characters
 - All fields are required for POST requests
 - All fields are optional for PUT requests (partial updates supported)
+
+
+## 7. CSV 批量导入
+
+接口：POST /api/students/import
+
+请求头：Content-Type: text/plain; charset=utf-8
+
+CSV 首行为固定表头 name,age,gender,email。后续每行依次提供姓名、年龄、性别和邮箱。
+
+```csv
+name,age,gender,email
+Alice Johnson,22,FEMALE,alice@example.com
+"Bob, Jr.",20,MALE,bob@example.com
+```
+
+调用：
+
+```bash
+curl -X POST http://localhost:8080/api/students/import \
+  -H 'Content-Type: text/plain; charset=utf-8' \
+  --data-binary @students.csv
+```
+
+成功返回 HTTP 201，data 为导入后的学生数组。表头错误、字段数量错误、姓名/年龄/性别/邮箱校验失败时返回 HTTP 400；邮箱重复时返回 HTTP 409。当前解析器不支持带引号字段跨物理行。

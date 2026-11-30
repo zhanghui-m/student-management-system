@@ -19,4 +19,6 @@ public interface StudentService {
     void deleteStudent(Long id);
 
     StudentResponseDTO getStudentByEmail(String email);
+
+    List<StudentResponseDTO> importStudentsFromCsv(String csvContent);
 }
